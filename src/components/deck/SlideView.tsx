@@ -111,7 +111,9 @@ function SlideCanvas({ slide, deckTitle, n, total, animate }: { slide: Slide; de
             <div className={cn("grid gap-6", slide.metrics.length <= 2 ? "grid-cols-2" : slide.metrics.length === 3 ? "grid-cols-3" : "grid-cols-4")}>
               {slide.metrics.slice(0, 8).map((m, i) => (
                 <div key={i} className="rounded-xl border border-[#e4e4e7] bg-[#fafafa] px-7 py-8">
-                  <div className="truncate text-[52px] font-bold tracking-tight">{m.value}</div>
+                  <div className="whitespace-nowrap font-bold tracking-tight" style={{ fontSize: metricSize(slide.metrics.slice(0, 8).map((x) => x.value), slide.metrics.length) }}>
+                    {m.value}
+                  </div>
                   <div className="mt-2 text-[22px] text-[#52525b]">
                     <Rich text={m.label} />
                   </div>
@@ -200,4 +202,11 @@ export function SlideView({ slide, deckTitle, n, total, animate = false, classNa
       )}
     </div>
   );
+}
+
+/** Shrink headline numbers so the longest value fits its card (no truncated amounts). */
+function metricSize(values: string[], count: number) {
+  const inner = count <= 2 ? 470 : count === 3 ? 300 : 200; // card content width in slide px
+  const longest = Math.max(4, ...values.map((v) => v.replace(/\*\*/g, "").length));
+  return Math.max(24, Math.min(52, Math.floor(inner / (longest * 0.6))));
 }

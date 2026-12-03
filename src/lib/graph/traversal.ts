@@ -465,14 +465,24 @@ export function propagateValues(graph: KnowledgeGraph, changes: Map<string, numb
           out.set(id, { nodeId: id, oldAmount: v.amount, newAmount: null, method: "formula", drivenBy: prereqs, error: String(e) });
         }
       } else if (v.role === "mention" || v.role === "source") {
-        const src = prereqs.find((p) => out.get(p)?.newAmount !== null);
-        out.set(id, {
-          nodeId: id,
-          oldAmount: v.amount,
-          newAmount: src ? out.get(src)!.newAmount : null,
-          method: "copy",
-          drivenBy: prereqs,
-        });
+        // A copy is only valid from a prerequisite that held the SAME value before the change
+        // (e.g. annual revenue linked to both MRR and the pitch's annual target must follow the
+        // target, never MRR). With no such prerequisite the new value is unknown → language-level
+        // review instead of a wrong deterministic number.
+        const moved = prereqs.filter((p) => out.get(p)?.newAmount !== null && out.get(p)?.newAmount !== undefined);
+        // (the changed source facts themselves are already stored with their new value, so a
+        // mention of a changed source always follows it)
+        const src =
+          moved.find((p) => {
+            const o = out.get(p)!;
+            return o.method !== "source" && o.oldAmount !== null && amountsEqual(o.oldAmount, v.amount);
+          }) ?? moved.find((p) => out.get(p)!.method === "source");
+        out.set(
+          id,
+          src
+            ? { nodeId: id, oldAmount: v.amount, newAmount: out.get(src)!.newAmount, method: "copy", drivenBy: [src] }
+            : { nodeId: id, oldAmount: v.amount, newAmount: null, method: moved.length ? "semantic" : "copy", drivenBy: prereqs },
+        );
       } else if (v.role === "semantic") {
         out.set(id, { nodeId: id, oldAmount: v.amount, newAmount: null, method: "semantic", drivenBy: prereqs });
       }

@@ -109,6 +109,25 @@ describe("deterministic value propagation", () => {
     expect(p.has("subs")).toBe(false); // prerequisites that did not change are untouched
   });
 
+  it("copies a value only from a prerequisite that held the same value (regression: annual ← MRR)", () => {
+    // live upload: "Annual Subscription Revenue" (no formula) was linked to BOTH MRR and the
+    // pitch's annual target; it used to copy MRR's new value (₹6,99,000) instead of ₹83,88,000
+    const price = node("price", "P", { amount: 499, kind: "currency", role: "source" });
+    const subs = node("subs", "F", { amount: 1000, role: "source" });
+    const mrr = node("mrr", "F", { amount: 499000, kind: "currency", role: "derived", formula: { op: "mul", args: [{ ref: "price" }, { ref: "subs" }] } });
+    const target = node("target", "I", { amount: 5988000, kind: "currency", role: "derived", formula: { op: "mul", args: [{ ref: "mrr" }, { const: 12 }] } });
+    const annual = node("annual", "F", { amount: 5988000, kind: "currency", role: "mention" });
+    const orphan = node("orphan", "F", { amount: 123, kind: "currency", role: "mention" });
+    const g = new KnowledgeGraph(
+      [price, subs, mrr, target, annual, orphan],
+      [edge("mrr", "price", "DERIVED_FROM"), edge("mrr", "subs", "DERIVED_FROM"), edge("target", "mrr", "DERIVED_FROM"), edge("annual", "mrr", "DERIVED_FROM"), edge("annual", "target", "DERIVED_FROM"), edge("orphan", "mrr", "DERIVED_FROM")],
+    );
+    const p = propagateValues(g, new Map([["price", 699]]));
+    expect(p.get("annual")).toMatchObject({ method: "copy", newAmount: 8388000, drivenBy: ["target"] });
+    // no prerequisite held its value → never guessed; left for a reviewed language-level patch
+    expect(p.get("orphan")).toMatchObject({ method: "semantic", newAmount: null });
+  });
+
   it("parses model-proposed formulas safely", () => {
     const ex = parseFormula("{a} * 12 * ({b} + 1)", new Set(["a", "b"]));
     expect(evaluate(ex, (r) => ({ a: 2, b: 3 })[r])).toBe(96);

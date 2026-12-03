@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  devIndicators: false,
   outputFileTracingRoot: path.resolve(__dirname),
   // PowerPoint export runs server-side with pptxgenjs (Node APIs); keep it out of the bundle
   serverExternalPackages: ["pptxgenjs", "@resvg/resvg-js"],

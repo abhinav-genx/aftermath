@@ -250,7 +250,7 @@ Both modes made 0 unnecessary modifications. AfterMath is the only mode that met
 ## Testing
 
 ```bash
-npm test         # 56 tests (vitest)
+npm test         # 57 tests (vitest)
 ```
 
 The tests cover ingestion (heuristic and grounded Gemini output), schema validation, direct, transitive and cyclic traversal, conflict blocking, changed-section detection, unchanged-section reuse, formatting-only edits, cache hits and invalidation, financial recalculation, Indian/Western number formatting, patch validation, exact-substring enforcement, optimistic version conflicts, budget enforcement, and transaction rollback. Four end-to-end integration tests cover the pricing demo: the deterministic path, the model-routed path with cache reuse, Flash→Pro escalation, and partial commits with rollback. Further tests cover slide decks and `.pptx` export, teams and notifications, and images: a chart redrawn without any image call, an AI image whose price layer updates while its visual-prompt patch waits for approval, regeneration with an *image regenerated* notification, and live-link revocation. Tests that exercise model-routed code use a scripted stand-in provider defined in `tests/helpers.ts`, which is never used by the app.
