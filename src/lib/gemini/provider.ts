@@ -187,7 +187,8 @@ export class GeminiProvider implements LLMProvider {
           const timedOut = /timed? ?out|abort/i.test(msg) && status === undefined;
           const hasNext = this.chain(tier).some((m) => m !== model && !tried.some((t) => t.startsWith(m + " ")));
           // overloaded: fail over immediately when another model is available, otherwise retry
-          const failOver = status === 404 || hardQuota || timedOut || (status === 503 && (hasNext || attempt >= 1)) || (status === 429 && attempt >= 1);
+          // overloaded (503) or deadline exceeded (504): switch model rather than wait on the same one
+          const failOver = status === 404 || hardQuota || timedOut || ((status === 503 || status === 504) && (hasNext || attempt >= 1)) || (status === 429 && attempt >= 1);
           if (failOver) {
             if (status !== 404) this.cooldown.set(model, { until: Date.now() + (hardQuota ? 600_000 : 60_000), reason: String(status) });
             tried.push(`${model} (${timedOut ? "timeout" : status})`);

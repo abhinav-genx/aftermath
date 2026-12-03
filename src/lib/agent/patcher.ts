@@ -316,7 +316,10 @@ export function validatePatch(args: {
   const diff = diffWordsWithSpace(args.original, args.replacement);
   const changed = diff.filter((d) => d.added || d.removed).reduce((n, d) => n + d.value.length, 0);
   // an image's visual concept may be re-imagined for a new audience (such patches are never "safe")
-  const limit = Math.max(120, args.original.length * (/<!--\s*layout:\s*visual\s*-->/.test(args.original) ? 0.85 : 0.35));
+  const limit = Math.max(
+    120,
+    args.original.length * (/<!--\s*layout:\s*visual\s*-->/.test(args.original) ? 0.85 : /<!--\s*layout:\s*overlay\s*-->/.test(args.original) ? 0.7 : 0.35),
+  );
   add("unrelated_content_preserved", changed <= limit, `${changed} changed chars of ${args.original.length} (limit ${Math.round(limit)})`);
 
   // slide decks: chart blocks must remain valid JSON after any edit

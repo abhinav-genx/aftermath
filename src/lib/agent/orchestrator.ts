@@ -404,7 +404,20 @@ export async function executeRun(runId: string, llm: LLMProvider = getLLM()): Pr
     for (const lvl of levels) {
       const batch = plannedRoutes.filter((r) => r.t.level === lvl);
       await runLimited(batch, budget.concurrency, async (r) => {
-        const out = await patchSection(runId, r.t, r.hunks, r.semantic, changeSummary, allowed(r.t.text), llm, gov, budget, meta, rootHashes);
+        let out: Awaited<ReturnType<typeof patchSection>>;
+        try {
+          out = await patchSection(runId, r.t, r.hunks, r.semantic, changeSummary, allowed(r.t.text), llm, gov, budget, meta, rootHashes);
+        } catch (e) {
+          if (e instanceof BudgetExceededError) throw e;
+          // one unresponsive Gemini call must not sink the whole run: keep this section's exact
+          // (deterministic) updates and leave its wording for a human
+          emitStep(runId, "PATCH", "review_required", `Gemini did not respond for ${r.t.documentTitle} › ${r.t.heading} — wording left for human review`, {
+            error: String((e as Error).message).slice(0, 300),
+          });
+          reviewItems++;
+          if (!r.hunks.length) return;
+          out = await patchSection(runId, r.t, r.hunks, [], changeSummary, allowed(r.t.text), llm, gov, budget, meta, rootHashes);
+        }
         cacheHits += out.cacheHits;
         if (out.method === "deterministic") detPatches++;
         else if (out.method !== "none") modelPatches++;
