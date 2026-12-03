@@ -1,8 +1,13 @@
 # AfterMath
 
+[![Watch the AfterMath demo — 4 minutes, captioned](docs/demo-poster.jpg)](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)
+
+▶ **[Watch the demo video](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)** (4 min, captioned; [subtitles](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.srt)) · 🌐 **Live app: [aftermath-production.up.railway.app](https://aftermath-production.up.railway.app)**
+
+From a brand-new account: upload company files, let Gemini create a slide deck and a website image, then change one fact (who the product is for, and its price). AfterMath finds everything affected, recalculates the numbers exactly, has Gemini rewrite the wording and repaint the picture, waits for approval, and notifies the people tagged on those files.
+
 **Change once. Update everywhere.** · *Every piece of knowledge has a consequence.*
 
-▶ **[Watch the 4-minute demo video](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)** (captioned): from a brand-new account to uploads, a Gemini-made deck and website image, then one change to who the product is for and its price, which updates the slides, rewrites the wording, repaints the picture and notifies the team.
 
 AfterMath is a graph-native memory and change-propagation engine for humans and AI agents, powered by Google Gemini. It keeps a living, typed dependency graph of what a workspace knows (facts, values, decisions, requirements), where each item came from (document, section, version, exact quote) and what was derived from it. When a source fact changes, AfterMath works out the blast radius through the graph, recalculates derived values deterministically, patches only the affected sections, verifies every patch, and commits atomically after human approval. Every commit can be rolled back.
 
