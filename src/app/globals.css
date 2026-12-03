@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  /* Monochrome, institutional palette: black on white. Colour is reserved for status. */
+  --bg: #f6f6f7;
+  --panel: #ffffff;
+  --panel-2: #fafafa;
+  --raised: #f1f1f3;
+  --line: #e4e4e7;
+  --line-2: #d4d4d8;
+  --text: #0a0a0a;
+  --muted: #52525b;
+  --faint: #8b8b94;
+  --violet: #0a0a0a; /* primary accent = black */
+  --cyan: #18181b; /* "active / live" = near-black */
+  --amber: #b45309; /* impacted */
+  --green: #15803d; /* synchronised */
+  --red: #b91c1c; /* conflict */
+  --blue: #1d4ed8; /* possibly affected */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --color-amber: var(--amber);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --color-blue: var(--blue);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(10, 10, 10, 0.12);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls {
+  box-shadow: none !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.react-flow__controls button {
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+  fill: var(--muted);
+}
+.react-flow__controls button:hover {
+  background: var(--raised);
+  fill: var(--text);
+}
+.react-flow__minimap {
+  background: var(--panel) !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(180, 83, 9, 0);
+  }
+}
+.pulse-amber {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.edge-flow path.react-flow__edge-path {
+  stroke-dasharray: 6 4;
+  animation: dash 0.6s linear infinite;
+}
+
+.prose-doc h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+.prose-doc h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+}
+.prose-doc h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 1rem 0 0.4rem;
+}
+.prose-doc p,
+.prose-doc li {
+  color: #27272a;
+  line-height: 1.65;
+  font-size: 0.9rem;
+}
+.prose-doc ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin: 0.4rem 0;
+}
+.prose-doc strong {
+  color: var(--text);
+}
+.prose-doc code {
+  font-family: var(--font-geist-mono);
+  font-size: 0.8rem;
+  background: var(--raised);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+.react-flow__controls button svg {
+  fill: var(--text);
+}
+
+/* xyflow v13 resolves its palette with light-dark(); pin the canvas to the light scheme */
+.react-flow {
+  color-scheme: light;
+}
