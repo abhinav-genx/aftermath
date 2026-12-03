@@ -1,8 +1,8 @@
 # AfterMath
 
-[![Watch the AfterMath demo — 2 minutes, captioned](docs/demo-poster.jpg)](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)
+[![Watch the AfterMath demo — 4 minutes, captioned](docs/demo-poster.jpg)](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)
 
-▶ **[Watch the demo](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)** (2 min, captioned) · [Full product walkthrough](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-walkthrough.mp4) (4 min, from sign-up) · 🌐 **Live app: [aftermath-production.up.railway.app](https://aftermath-production.up.railway.app)**
+▶ **[Watch the demo](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)** (4 min, captioned: the problem at scale, then the live product from upload to results) · [Step-by-step walkthrough](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-walkthrough.mp4) (from sign-up) · 🌐 **Live app: [aftermath-production.up.railway.app](https://aftermath-production.up.railway.app)**
 
 Companies run on thousands of documents, and AI now generates thousands more: web pages, ads, help articles, decks, images. When one fact changes (a price, a policy, who the product is for), dozens of them silently become wrong. AfterMath connects every fact to everything built from it, so when a fact changes it finds exactly what is affected, recalculates numbers exactly, has Gemini rewrite the words and repaint the pictures, and asks a person to approve. *(The scale scenes in the demo are an illustration; the product footage is a real recording.)*
 
