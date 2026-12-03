@@ -32,18 +32,19 @@ export function Dialog({
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full rounded-xl border border-line bg-panel shadow-[0_24px_64px_rgba(0,0,0,0.18)]"
+        className="flex max-h-[calc(100dvh-32px)] w-full flex-col rounded-xl border border-line bg-panel shadow-[0_24px_64px_rgba(0,0,0,0.18)]"
         style={{ maxWidth: width }}
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 pb-2 pt-5">
+        <div className="flex shrink-0 items-center justify-between px-6 pb-2 pt-5">
           <h2 className="text-[17px] font-semibold tracking-tight text-text">{title}</h2>
           <button onClick={onClose} className="cursor-pointer rounded-md p-1 text-faint hover:bg-raised hover:text-text" aria-label="Close">
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="px-6 py-3">{children}</div>
-        {footer && <div className="flex justify-end gap-2 px-6 pb-5 pt-2">{footer}</div>}
+        {/* tall content scrolls; the title and the action buttons always stay on screen */}
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-3">{children}</div>
+        {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-line px-6 pb-5 pt-4">{footer}</div>}
       </div>
     </div>,
     document.body,
