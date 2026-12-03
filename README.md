@@ -2,7 +2,7 @@
 
 **Change once. Update everywhere.** · *Every piece of knowledge has a consequence.*
 
-▶ **[Watch the 2-minute demo video](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)**: a live run of a ₹499 → ₹699 price change updating a Gemini-generated deck and AI image, with review, apply and team notifications.
+▶ **[Watch the 4-minute demo video](https://github.com/abhinav-genx/aftermath/releases/download/v1.0-demo/aftermath-demo.mp4)** (captioned): from a brand-new account to uploads, a Gemini-made deck and website image, then one change to who the product is for and its price, which updates the slides, rewrites the wording, repaints the picture and notifies the team.
 
 AfterMath is a graph-native memory and change-propagation engine for humans and AI agents, powered by Google Gemini. It keeps a living, typed dependency graph of what a workspace knows (facts, values, decisions, requirements), where each item came from (document, section, version, exact quote) and what was derived from it. When a source fact changes, AfterMath works out the blast radius through the graph, recalculates derived values deterministically, patches only the affected sections, verifies every patch, and commits atomically after human approval. Every commit can be rolled back.
 
