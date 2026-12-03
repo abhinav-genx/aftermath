@@ -90,7 +90,9 @@ export function composeSvg(documentId: string): { svg: string; doc: ImageDoc; ba
 }
 
 export function svgToPng(svg: string): Buffer {
-  const r = new Resvg(svg, { font: { loadSystemFonts: true, defaultFontFamily: "Helvetica" }, fitTo: { mode: "original" } });
+  // servers (e.g. the Docker image) set AFTERMATH_FONT to an installed font such as "DejaVu Sans"
+  const family = process.env.AFTERMATH_FONT || "Helvetica";
+  const r = new Resvg(svg, { font: { loadSystemFonts: true, defaultFontFamily: family, sansSerifFamily: process.env.AFTERMATH_FONT || "Arial" }, fitTo: { mode: "original" } });
   return Buffer.from(r.render().asPng());
 }
 
