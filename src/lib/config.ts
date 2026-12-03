@@ -99,7 +99,7 @@ export function estimateCostUsd(
 export const PROMPT_VERSIONS = {
   extract: "extract.v3",
   relate: "relate.v3",
-  patch: "patch.v6",
+  patch: "patch.v7",
   verify: "verify.v3",
   classify: "classify.v1",
   baseline: "baseline.v2",

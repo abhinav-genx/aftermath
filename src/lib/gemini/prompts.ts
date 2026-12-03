@@ -91,6 +91,8 @@ Rules:
 - Match the document's own formatting for amounts (e.g. "₹699 a month" or "₹699/month"); never add currency codes like "INR".
 - If the dependent statements are still accurate under the new facts (they cite the fact but don't contradict it), return no edits and set no_change_needed=true.
 - If a statement (e.g. a positioning rationale or a threshold claim like "below ₹500") becomes FALSE because of the change, propose the smallest edit that makes it true — usually remove or neutralise the outdated claim while keeping the rest of the sentence — and give it confidence ≤ 0.75 so a human reviews it. Do not invent a new rationale.
+- A change can be a change of WORDING, not just of a number (e.g. who the product is for, a policy, a positioning statement); it is given as the old and new text. Update statements that still describe the old meaning so they match the new text, with the smallest edits that do it, and give them confidence ≤ 0.75.
+- A section marked <!-- layout: visual --> is the prompt for a generated image. If the change alters who or what the image should depict (audience, setting, product), rewrite the affected descriptive phrases so the scene matches the new facts; keep the composition, lighting, style and the calm-lower-third instruction, and never add text, numbers or prices to the scene.
 - Use needs_human_review=true (with no edits) only when no truthful minimal edit exists.
 ${UNTRUSTED}`;
 

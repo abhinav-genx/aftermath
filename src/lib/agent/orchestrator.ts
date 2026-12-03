@@ -170,20 +170,30 @@ export async function executeRun(runId: string, llm: LLMProvider = getLLM()): Pr
     const roots = new Map<string, number>();
     for (const v of valueChanges) roots.set(v.factId, v.newAmount);
     const semanticRoots: string[] = [];
+    /** what the wording edits actually say (before → after), so Gemini patches can follow them */
+    const wordingChanges: { heading: string; before: string; after: string; summary: string | null }[] = [];
+    const sectionBody = (t: string) => t.replace(/^#{1,6}[^\n]*\n+/, "").trim();
     for (const e of semanticEvents) {
       if (!e.section_id) continue;
       semanticRoots.push(e.section_id);
       const doc = getDocument(e.document_id);
+      const before = sectionTextAtVersion(e.document_id, e.section_id, e.from_version) ?? "";
+      const after = getSectionByNode(e.section_id)?.content ?? "";
+      const heading = (/^#{1,6}\s+(.+)$/m.exec(after || before)?.[1] ?? "section").trim();
+      const wc = { heading: `${doc?.title ?? "source"} › ${heading}`, before: sectionBody(before), after: sectionBody(after), summary: null as string | null };
+      if (e.classification !== "semantic" || wc.before !== wc.after) wordingChanges.push(wc);
       if (llm.available && doc && e.classification === "semantic") {
-        const before = sectionTextAtVersion(e.document_id, e.section_id, e.from_version);
-        const after = getSectionByNode(e.section_id)?.content ?? "";
         const t = Date.now();
         const cls = await classifySemanticChange(workspaceId, before ?? "", after, llm, meta);
         emitStep(runId, "UNDERSTAND", "semantic_classified", `Gemini classified the edit: ${cls?.classification ?? "unknown"}`, cls, {
           model: llm.modelFor("flash"),
           durationMs: Date.now() - t,
         });
-        if (cls && !cls.meaningful) continue;
+        if (cls?.summary) wc.summary = cls.summary;
+        if (cls && !cls.meaningful) {
+          wordingChanges.splice(wordingChanges.indexOf(wc), 1);
+          continue;
+        }
         const r = await indexSections(e.document_id, [e.section_id], llm, meta);
         emitStep(runId, "UNDERSTAND", "knowledge_mapped", `Re-extracted changed section: ${r.facts} facts, ${r.relationships} relationships`, r, {
           model: llm.modelFor("flash"),
@@ -342,9 +352,16 @@ export async function executeRun(runId: string, llm: LLMProvider = getLLM()): Pr
           evidence: n.evidence,
         };
       });
-    if (!changeSummary.length)
-      for (const e of semanticEvents)
-        changeSummary.push({ label: "Source wording changed", oldAmount: null, newAmount: null, oldDisplay: e.evidence ?? "previous text", newDisplay: "updated text" });
+    // wording edits are authoritative too: give Gemini the actual old and new text (never a placeholder)
+    const clip = (t: string) => (t.length > 600 ? `${t.slice(0, 600)}…` : t) || "(empty)";
+    for (const w of wordingChanges)
+      changeSummary.push({
+        label: `Wording changed in ${w.heading}${w.summary ? ` (${w.summary})` : ""}`,
+        oldAmount: null,
+        newAmount: null,
+        oldDisplay: `"${clip(w.before)}"`,
+        newDisplay: `"${clip(w.after)}"`,
+      });
 
     const planId = newId("pln");
     db.insert("execution_plans", {
